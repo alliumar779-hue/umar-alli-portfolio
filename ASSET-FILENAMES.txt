@@ -1,0 +1,32 @@
+Copy the following files into public/assets/ using their exact names.
+abdulhaqq.jpg is intentionally excluded from the website.
+
+Umar_Alli_CV.pdf
+payment.png
+beauty.png
+gym.png
+Dala Care app home screen.mp4
+Dala trading splash screen.mp4
+Dala Trading sign in screen.mp4
+Klyx Sign In screen.mp4
+Dala Care Splash Screen.png
+Khayest.png
+ridexpert-3.png
+ridexpert-2.png
+ridexpert-1.png
+gamegreen-3.png
+gamegreen-2.png
+gamegreen-1.png
+Dala Care website screenshot (2).png
+abdulhaqq.jpg
+kabod-victor.jpg
+bawo-williams.jpg
+klyx screen.mp4
+klyx screen (2).mp4
+klyx splash screen.mp4
+dala-care app sign in screen.mp4
+dala-care app screen.mp4
+Dala Trading app screen (2).mp4
+Dala Trading app screen.mp4
+Dala Trading Image.png
+Umar Alli CV.pdf
