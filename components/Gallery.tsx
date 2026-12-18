@@ -1,26 +1,157 @@
+
 "use client";
-import { useState } from "react";
-import { X, ChevronLeft, ChevronRight } from "lucide-react";
+
+import { useCallback, useEffect, useState } from "react";
 import { gallery } from "@/lib/projects";
+import { ArrowLeft, ArrowRight, X } from "lucide-react";
+
+type GalleryImage = {
+  src: string;
+  title: string;
+  alt: string;
+};
+
+const allImages: GalleryImage[] = gallery.flatMap((group) =>
+  group.images.map((src, index) => ({
+    src,
+    title: group.title,
+    alt: `${group.title} design ${index + 1}`,
+  }))
+);
 
 export default function Gallery() {
-  const [active, setActive] = useState<{src:string; title:string} | null>(null);
-  const all = gallery.flatMap(group => group.images.map(src => ({src, title:group.title})));
-  const current = active ? all.findIndex(item => item.src === active.src) : -1;
-  const move = (direction:number) => { const next = (current + direction + all.length) % all.length; setActive(all[next]); };
-  return <>
-    <div className="gallery-grid">
-      {gallery.map((group, index) => <div className={`gallery-group gallery-group-${index}`} key={group.title}>
-        <div className="gallery-group-head"><div><h3>{group.title}</h3><span>{group.type}</span></div><span className="gallery-count">{String(group.images.length).padStart(2,"0")}</span></div>
-        <div className="gallery-images">{group.images.map((src,i) => <button key={src} className="gallery-image" onClick={() => setActive({src,title:group.title})} aria-label={`View ${group.title} image ${i+1}`}><img src={src} alt={`${group.title} design ${i+1}`} loading="lazy"/></button>)}</div>
-      </div>)}
-    </div>
-    {active && <div className="lightbox" role="dialog" aria-modal="true" aria-label={`${active.title} image viewer`} onClick={() => setActive(null)}>
-      <button className="lightbox-close" onClick={() => setActive(null)} aria-label="Close viewer"><X/></button>
-      <button className="lightbox-prev" onClick={e => {e.stopPropagation();move(-1)}} aria-label="Previous image"><ChevronLeft/></button>
-      <img src={active.src} alt={`${active.title} design`} onClick={e => e.stopPropagation()}/>
-      <button className="lightbox-next" onClick={e => {e.stopPropagation();move(1)}} aria-label="Next image"><ChevronRight/></button>
-      <span className="lightbox-caption">{active.title} · {current+1} / {all.length}</span>
-    </div>}
-  </>;
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+
+  const closeLightbox = useCallback(() => {
+    setActiveIndex(null);
+  }, []);
+
+  const showPrevious = useCallback(() => {
+    setActiveIndex((current) =>
+      current === null
+        ? null
+        : (current - 1 + allImages.length) % allImages.length
+    );
+  }, []);
+
+  const showNext = useCallback(() => {
+    setActiveIndex((current) =>
+      current === null ? null : (current + 1) % allImages.length
+    );
+  }, []);
+
+  useEffect(() => {
+    if (activeIndex === null) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeLightbox();
+      if (event.key === "ArrowLeft") showPrevious();
+      if (event.key === "ArrowRight") showNext();
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [activeIndex, closeLightbox, showNext, showPrevious]);
+
+  return (
+    <>
+      <div className="gallery-grid">
+        {gallery.map((group) => (
+          <section className="gallery-group" key={group.title}>
+            <div className="gallery-group-heading">
+              <h3>{group.title}</h3>
+              <span>{group.type}</span>
+            </div>
+
+            <div className="gallery-group-images">
+              {group.images.map((src, index) => {
+                const imageIndex = allImages.findIndex(
+                  (image) => image.src === src
+                );
+
+                return (
+                  <button
+                    type="button"
+                    className="gallery-item"
+                    key={src}
+                    onClick={() => setActiveIndex(imageIndex)}
+                    aria-label={`View ${group.title} design ${index + 1}`}
+                  >
+                    <img
+                      src={src}
+                      alt={`${group.title} design ${index + 1}`}
+                      loading="lazy"
+                    />
+                    <span className="gallery-item-overlay">
+                      View image
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        ))}
+      </div>
+
+      {activeIndex !== null && (
+        <div
+          className="gallery-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Image viewer"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) closeLightbox();
+          }}
+        >
+          <button
+            type="button"
+            className="lightbox-close"
+            onClick={closeLightbox}
+            aria-label="Close image viewer"
+          >
+            <X size={24} aria-hidden="true" />
+          </button>
+
+          <button
+            type="button"
+            className="lightbox-prev"
+            onClick={showPrevious}
+            aria-label="Previous image"
+          >
+            <ArrowLeft size={22} aria-hidden="true" />
+          </button>
+
+          <div className="lightbox-content">
+            <img
+              src={allImages[activeIndex].src}
+              alt={allImages[activeIndex].alt}
+            />
+
+            <div className="lightbox-caption">
+              <span>{allImages[activeIndex].title}</span>
+              <span>
+                {activeIndex + 1} / {allImages.length}
+              </span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            className="lightbox-next"
+            onClick={showNext}
+            aria-label="Next image"
+          >
+            <ArrowRight size={22} aria-hidden="true" />
+          </button>
+        </div>
+      )}
+    </>
+  );
 }

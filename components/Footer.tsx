@@ -1,8 +1,83 @@
+
 import Link from "next/link";
 import { ArrowUpRight, ArrowUp } from "lucide-react";
+
+const socialLinks = [
+  {
+    label: "Behance",
+    href: "https://www.behance.net/umaralli779",
+  },
+  {
+    label: "Contra",
+    href: "https://contra.com/umar_alli_knzr6m23/work?r=umar_alli_knzr6m23",
+  },
+  {
+    label: "GitHub",
+    href: "https://github.com/alliumar779-hue",
+  },
+];
+
 export default function Footer() {
-  return <footer className="footer">
-    <div className="footer-top"><div><span className="eyebrow">HAVE A PROJECT IN MIND?</span><h2>Let&apos;s make<br/><em>something useful.</em></h2></div><Link className="round-link" href="/contact" aria-label="Contact Umar"><ArrowUpRight size={28}/></Link></div>
-    <div className="footer-bottom"><Link href="/" className="wordmark">UA<span>®</span></Link><span>© {new Date().getFullYear()} Umar Alli</span><div className="footer-links"><a href="mailto:alliumar779@gmail.com">Email</a><a href="https://github.com/alliumar779-hue" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.behance.net/" target="_blank" rel="noreferrer">Behance</a><a href="https://contra.com/" target="_blank" rel="noreferrer">Contra</a></div><a href="#top" className="back-top">Back to top <ArrowUp size={14}/></a></div>
-  </footer>;
+  const year = new Date().getFullYear();
+
+  return (
+    <footer className="site-footer">
+      <div className="footer-main">
+        <div className="footer-intro">
+          <span className="section-label">HAVE A PROJECT IN MIND?</span>
+
+          <h2>
+            Let's make
+            <br />
+            something <span>useful.</span>
+          </h2>
+
+          <a
+            href="mailto:alliumar779@gmail.com"
+            className="footer-email"
+          >
+            alliumar779@gmail.com
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
+        </div>
+
+        <div className="footer-side">
+          <div className="footer-links-group">
+            <span className="footer-label">EXPLORE</span>
+
+            <Link href="/#work">Selected work</Link>
+            <Link href="/about">About</Link>
+            <Link href="/contact">Contact</Link>
+          </div>
+
+          <div className="footer-links-group">
+            <span className="footer-label">ELSEWHERE</span>
+
+            {socialLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {link.label}
+                <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="footer-bottom">
+        <p>© {year} Umar Alli. All rights reserved.</p>
+
+        <p className="footer-location">Designed in Lagos, Nigeria.</p>
+
+        <a href="#top" className="back-to-top">
+          Back to top
+          <ArrowUp size={14} aria-hidden="true" />
+        </a>
+      </div>
+    </footer>
+  );
 }

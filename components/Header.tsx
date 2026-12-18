@@ -1,19 +1,73 @@
-"use client";
-import Link from "next/link";
-import { useState } from "react";
-import { Menu, X, ArrowUpRight } from "lucide-react";
 
-const links = [{ href: "/", label: "Home" }, { href: "/#work", label: "Work" }, { href: "/about", label: "About" }, { href: "/contact", label: "Contact" }];
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+
+const navLinks = [
+  { label: "Home", href: "/" },
+  { label: "Work", href: "/#work" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
 
 export default function Header() {
-  const [open, setOpen] = useState(false);
-  return <header className="site-header">
-    <Link href="/" className="wordmark" onClick={() => setOpen(false)}>UA<span>®</span></Link>
-    <nav className="desktop-nav" aria-label="Main navigation">
-      {links.map(link => <Link key={link.href} href={link.href}>{link.label}</Link>)}
-    </nav>
-    <Link href="/contact" className="header-cta">Let&apos;s talk <ArrowUpRight size={15}/></Link>
-    <button className="mobile-toggle" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
-    {open && <nav className="mobile-nav" aria-label="Mobile navigation">{links.map(link => <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}</Link>)}</nav>}
-  </header>;
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <header className="site-header">
+      <Link
+        href="/"
+        className="header-logo"
+        aria-label="Umar Alli — Home"
+        onClick={closeMenu}
+      >
+        <span className="logo-mark">UA</span>
+        <span>Umar Alli</span>
+      </Link>
+
+      <nav
+        id="primary-navigation"
+        className={`header-nav ${menuOpen ? "is-open" : ""}`}
+        aria-label="Main navigation"
+      >
+        {navLinks.map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            onClick={closeMenu}
+          >
+            {link.label}
+          </Link>
+        ))}
+      </nav>
+
+      <Link
+        href="/contact"
+        className="header-cta"
+        onClick={closeMenu}
+      >
+        Let's talk
+        <ArrowUpRight size={16} aria-hidden="true" />
+      </Link>
+
+      <button
+        type="button"
+        className="mobile-menu-button"
+        onClick={() => setMenuOpen((open) => !open)}
+        aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={menuOpen}
+        aria-controls="primary-navigation"
+      >
+        {menuOpen ? (
+          <X size={22} aria-hidden="true" />
+        ) : (
+          <Menu size={22} aria-hidden="true" />
+        )}
+      </button>
+    </header>
+  );
 }

@@ -1,86 +1,102 @@
 
-"use client";
-
-import { motion } from "framer-motion";
-
-const experiences = [
+const experience = [
   {
-    date: "JUL 2025 — FEB 2026",
-    company: "Dala Innovations",
+    number: "01",
     role: "Product Designer",
-    type: "Product design",
+    organisation: "Dala Innovations",
+    period: "Jul 2025 — Feb 2026",
+    type: "Professional experience",
+    description:
+      "Worked across healthcare and fintech product experiences, contributing to interface design, prototyping and collaboration with developers.",
   },
   {
-    date: "NOV 2025 — FEB 2026",
-    company: "Hoop Interactive",
-    role: "Product Designer · Project-based",
-    type: "Agency projects",
+    number: "02",
+    role: "Product Designer",
+    organisation: "Hoop Interactive",
+    period: "Nov 2025 — Feb 2026",
+    type: "Project-based",
+    description:
+      "Contributed to visual product design work, including a desktop homepage design for Khayest Cosmetics.",
   },
   {
-    date: "APR 2025 — MAY 2025",
-    company: "GAO Tech Inc",
+    number: "03",
     role: "Product Design Intern",
+    organisation: "GAO Tech Inc",
+    period: "Apr 2025 — May 2025",
     type: "Internship",
+    description:
+      "Gained practical experience contributing to digital product design work in a collaborative environment.",
+  },
+];
+
+const education = [
+  {
+    title: "Frontend Development",
+    organisation: "Tecton Academy",
+    period: "Training",
   },
   {
-    date: "TRAINING",
-    company: "Tecton Academy",
-    role: "Frontend Development Training",
-    type: "Development",
-  },
-  {
-    date: "JUL 2024 — DEC 2024",
-    company: "PDU Africa",
-    role: "Product Design Training",
-    type: "Design",
+    title: "Product Design",
+    organisation: "PDU Africa",
+    period: "Jul 2024 — Dec 2024",
   },
 ];
 
 export default function Experience() {
   return (
-    <section className="experience-section section-wrap">
-      <motion.div
-        className="section-heading compact"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.7 }}
-      >
-        <div>
-          <span className="eyebrow">04 / EXPERIENCE & LEARNING</span>
-          <h2>
-            Learning by<br />
-            <em>making.</em>
-          </h2>
-        </div>
+    <section className="experience-section" id="experience">
+      <div className="section-heading">
+        <span className="section-label">04 / EXPERIENCE</span>
+        <h2>
+          Where I've
+          <br />
+          <span>worked.</span>
+        </h2>
         <p>
-          Experience across product design teams, project-based collaborations,
-          and continued technical learning.
+          A selection of the teams, projects and learning experiences that
+          have shaped how I approach product design.
         </p>
-      </motion.div>
+      </div>
 
-      <div className="timeline">
-        {experiences.map((item, index) => (
-          <motion.div
-            className="timeline-item"
-            key={item.company}
-            initial={{ opacity: 0, y: 35 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{
-              duration: 0.65,
-              delay: index * 0.12,
-              ease: "easeOut",
-            }}
-          >
-            <span>{item.date}</span>
-            <div>
-              <h3>{item.company}</h3>
-              <p>{item.role}</p>
+      <div className="experience-list">
+        {experience.map((item) => (
+          <article className="experience-item" key={item.number}>
+            <span className="experience-number">{item.number}</span>
+
+            <div className="experience-content">
+              <div className="experience-title-row">
+                <h3>{item.role}</h3>
+                <span className="experience-period">{item.period}</span>
+              </div>
+
+              <div className="experience-meta">
+                <span>{item.organisation}</span>
+                <span>{item.type}</span>
+              </div>
+
+              <p>{item.description}</p>
             </div>
-            <span>{item.type}</span>
-          </motion.div>
+          </article>
         ))}
+      </div>
+
+      <div className="education-block">
+        <div className="education-heading">
+          <span className="section-label">LEARNING</span>
+          <h3>Education & training</h3>
+        </div>
+
+        <div className="education-list">
+          {education.map((item) => (
+            <div className="education-item" key={item.organisation}>
+              <div>
+                <h4>{item.title}</h4>
+                <p>{item.organisation}</p>
+              </div>
+              <span>{item.period}</span>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

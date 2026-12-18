@@ -1,47 +1,48 @@
 
+const principles = [
+  {
+    number: "01",
+    title: "Understand first.",
+    description:
+      "Start with the problem, the people experiencing it and the context in which it exists.",
+  },
+  {
+    number: "02",
+    title: "Make it clear.",
+    description:
+      "Organise information and interactions so people can understand what matters and what to do next.",
+  },
+  {
+    number: "03",
+    title: "Think beyond the screen.",
+    description:
+      "Consider responsiveness, implementation and the details that shape the complete product experience.",
+  },
+];
+
 export default function DesignPhilosophy() {
   return (
-    <section className="design-philosophy section-wrap" id="philosophy">
-      <div className="philosophy-heading">
-        <span className="eyebrow">HOW I APPROACH DESIGN</span>
+    <section className="design-philosophy">
+      <div className="section-heading">
+        <span className="section-label">MY DESIGN PHILOSOPHY</span>
         <h2>
-          Designing with <span>intention.</span>
+          Thoughtful by
+          <br />
+          <span>design.</span>
         </h2>
       </div>
 
-      <div className="philosophy-content">
-        <p className="philosophy-statement">
-          I approach product design as a balance between user needs,
-          business objectives and purposeful visual communication.
-        </p>
+      <div className="philosophy-list">
+        {principles.map((principle) => (
+          <article className="philosophy-item" key={principle.number}>
+            <span className="philosophy-number">{principle.number}</span>
 
-        <p>
-          A well-designed product should do more than function.
-          Its interface, interactions and visual language should
-          communicate a clear intention and create an experience
-          people can understand and trust.
-        </p>
-
-        <p>
-          My process prioritises simplicity, clarity, consistency
-          and accessibility. I pay attention to how design decisions
-          shape user perception, influence behaviour and support
-          the overall product experience.
-        </p>
-
-        <p>
-          Good design is when functionality and visual communication
-          work together to make a product feel intentional,
-          coherent and trustworthy.
-        </p>
-
-        <div className="philosophy-principles">
-          <span>Clarity</span>
-          <span>Understanding</span>
-          <span>Consistency</span>
-          <span>Accessibility</span>
-          <span>Intentionality</span>
-        </div>
+            <div>
+              <h3>{principle.title}</h3>
+              <p>{principle.description}</p>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );
