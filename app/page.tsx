@@ -53,7 +53,7 @@ export default function Home() {
     <section className="gallery-section section-wrap" id="gallery">
       <div className="section-heading"><div><span className="eyebrow">02 / BEYOND THE CASE STUDIES</span><h2>Selected design<br/><em>work.</em></h2></div><p>Additional visual explorations and design collections. Presented as design work, not as claims of launched products or client engagements.</p></div>
       <Gallery/>
-    </section> <DesignPhilosophy />git status
+    </section> 
 
     <section className="about-strip section-wrap">
       <div className="about-strip-label"><span className="eyebrow">03 / A LITTLE ABOUT ME</span><span className="vertical-note">THOUGHTFUL BY DESIGN</span></div>
@@ -69,7 +69,9 @@ export default function Home() {
         <div className="timeline-item"><span>APR 2025 — MAY 2025</span><div><h3>GAO Tech Inc</h3><p>Product Design Intern</p></div><span>Internship</span></div>
         <div className="timeline-item"><span>TRAINING</span><div><h3>Tecton Academy</h3><p>Frontend Development Training</p></div><span>Development</span></div>
         <div className="timeline-item"><span>JUL 2024 — DEC 2024</span><div><h3>PDU Africa</h3><p>Product Design Training</p></div><span>Design</span></div>
+      </div>
     </section>
+    
 
     <section className="testimonial-section section-wrap">
       <span className="eyebrow">05 / KIND WORDS</span><h2>Good work is<br/><em>better together.</em></h2>
