@@ -8,6 +8,7 @@ import { projects } from "@/lib/projects";
 import ProjectCard from "@/components/ProjectCard";
 import Gallery from "@/components/Gallery";
 import DesignPhilosophy from "@/components/DesignPhilosophy";
+import Experience from "@/components/Experience";
 
 export default function Home() {
   const [filter, setFilter] = useState<"all" | "selected">("all");
@@ -61,16 +62,7 @@ export default function Home() {
       <div className="about-mark">U.</div>
     </section>
 
-    <section className="experience-section section-wrap">
-      <div className="section-heading compact"><div><span className="eyebrow">04 / EXPERIENCE & LEARNING</span><h2>Learning by<br/><em>making.</em></h2></div><p>Experience across product design teams, project-based collaborations, and continued technical learning.</p></div>
-      <div className="timeline">
-        <div className="timeline-item"><span>JUL 2025 — FEB 2026</span><div><h3>Dala Innovations</h3><p>Product Designer</p></div><span>Product design</span></div>
-        <div className="timeline-item"><span>NOV 2025 — FEB 2026</span><div><h3>Hoop Interactive</h3><p>Product Designer · Project-based</p></div><span>Agency projects</span></div>
-        <div className="timeline-item"><span>APR 2025 — MAY 2025</span><div><h3>GAO Tech Inc</h3><p>Product Design Intern</p></div><span>Internship</span></div>
-        <div className="timeline-item"><span>TRAINING</span><div><h3>Tecton Academy</h3><p>Frontend Development Training</p></div><span>Development</span></div>
-        <div className="timeline-item"><span>JUL 2024 — DEC 2024</span><div><h3>PDU Africa</h3><p>Product Design Training</p></div><span>Design</span></div>
-      </div>
-    </section>
+    <Experience />
     
 
     <section className="testimonial-section section-wrap">
