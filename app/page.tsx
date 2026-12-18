@@ -69,8 +69,6 @@ export default function Home() {
         <div className="timeline-item"><span>APR 2025 — MAY 2025</span><div><h3>GAO Tech Inc</h3><p>Product Design Intern</p></div><span>Internship</span></div>
         <div className="timeline-item"><span>TRAINING</span><div><h3>Tecton Academy</h3><p>Frontend Development Training</p></div><span>Development</span></div>
         <div className="timeline-item"><span>JUL 2024 — DEC 2024</span><div><h3>PDU Africa</h3><p>Product Design Training</p></div><span>Design</span></div>
-        <div className="timeline-item"><span>SEP 2026 — PRESENT</span><div><h3>Caleb University</h3><p>B.Sc. Criminology</p></div><span>Education</span></div>
-      </div>
     </section>
 
     <section className="testimonial-section section-wrap">
