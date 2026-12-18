@@ -25,7 +25,10 @@ export type Project = {
   contribution: string[];
   notes: string[];
   media: Media[];
-  links?: { label: string; href: string }[];
+  links?: {
+    label: string;
+    href: string;
+  }[];
 };
 
 export const projects: Project[] = [
@@ -35,91 +38,92 @@ export const projects: Project[] = [
     title: "Dala Care",
     category: "Digital Health",
     status: "Mobile App Prototype / Web Experience",
+
     intro:
-      "Exploring a more accessible approach to everyday health monitoring through a patient-facing mobile experience and a complementary web prototype.",
+      "Designing a more accessible digital experience for people navigating their healthcare journey.",
+
     problem:
-      "Everyday health monitoring can be difficult to manage, particularly when routine checkups require people to visit healthcare facilities.",
+      "Healthcare experiences can become difficult to navigate when important information and actions are not clearly organised. Dala Care aimed to bring key patient-facing interactions into a more accessible digital experience.",
+
     description:
-      "A patient-facing healthcare experience exploring blood pressure monitoring, health information and a complementary web experience.",
+      "A digital health product combining a patient-facing mobile experience with a supporting web experience. The work focused on making essential interactions easier to understand and navigate.",
+
     role: "Product Designer",
     organisation: "Dala Innovations",
 
     overview:
-      "Dala Care was a healthcare product initiative focused on making health information and monitoring more accessible. The work involved a patient-facing mobile application for iOS and Android, alongside a web experience. My role was to translate product requirements into clear interfaces, working within the team's existing design system and collaborating with developers and other designers.",
+      "I worked on the Dala Care mobile application for iOS and Android, as well as the web experience. My responsibilities included interface design, prototyping and collaborating with developers as the product evolved.",
 
     research: [
-      "The team conducted a survey involving 48 respondents to better understand everyday healthcare challenges.",
-      "The findings highlighted blood pressure as an important health concern. Respondents also raised difficulties with physically visiting clinics for routine checkups and the tendency for people to self-medicate.",
-      "These findings provided context for the team's product discussions. The research was a collaborative team effort, not research I conducted independently."
+      "The team conducted a survey with 48 respondents to gather perspectives that informed the product direction. This was a team research activity, not a study I independently led.",
+      "The findings contributed to discussions around patient needs and the direction of the product.",
     ],
 
     productDirection: [
-      "Following the team's discussions, blood pressure monitoring became a key focus of the product concept.",
-      "The proposed experience explored tracking blood pressure readings over time and providing health insights based on those readings.",
-      "The wider concept also included a Bluetooth-connected blood pressure wrist monitor. These were proposed capabilities, not features I can claim were implemented in the released product."
+      "Design patient-facing interfaces that make important information easier to understand.",
+      "Create a consistent experience across mobile and web touchpoints.",
+      "Explore ways digital tools could support patients in keeping track of their health.",
     ],
 
     process: [
-      "I received product requirements from the product team and translated them into mobile and web interfaces.",
-      "I worked within an existing design system rather than creating the product's entire visual language from scratch.",
-      "I collaborated directly with developers, explaining design decisions, answering implementation questions and refining interfaces in response to technical feedback.",
-      "The team reviewed the designs internally and provided feedback that informed interface refinements, including changes to the homepage and footer arrangement."
+      "Worked on the structure and interface of the mobile application.",
+      "Designed and prototyped the supporting web experience.",
+      "Collaborated with developers during the product development process.",
+      "Helped guide two interns for approximately two weeks while the senior designer was away.",
     ],
 
     contribution: [
-      "Designed patient-facing mobile app interfaces for both Android and iOS.",
-      "Designed screens covering onboarding, dashboard, blood pressure readings, history and charts, health insights, profile and settings.",
-      "Prototyped the complementary web experience.",
-      "Temporarily took the lead on the website prototype for approximately two weeks while the senior designer was unavailable.",
-      "Guided two interns during the website prototyping work and presented the prototype to senior designers.",
-      "Worked with developers to communicate interface behaviour, clarify design details and refine the work."
+      "Designed mobile application screens for iOS and Android.",
+      "Designed and prototyped the Dala Care website experience.",
+      "Worked on interface structure, visual hierarchy and consistency across product touchpoints.",
+      "Collaborated with developers and supported design alignment during implementation.",
+      "Guided two interns for approximately two weeks during the senior designer's absence.",
     ],
 
     notes: [
-      "The blood pressure monitoring, Bluetooth integration and automatic health insights described here were proposed design capabilities. They were not implemented in the released version.",
-      "The team's review was internal. I am not presenting it as formal external usability testing or claiming that the design was validated with patients.",
-      "The released Dala Care AI experience is available separately. Its release should not be interpreted as proof that every proposed mobile app capability was shipped.",
-      "I did not design the hospital dashboard or the Bluetooth pairing experience."
+      "Blood pressure monitoring was explored as a product direction, but it should not be presented as a completed feature.",
+      "A Bluetooth wrist-monitor concept was proposed but was not implemented.",
+      "The work represents my design contribution within a wider product team.",
     ],
 
     media: [
       {
         type: "video",
         src: "/assets/Dala Care app home screen.mp4",
-        alt: "Dala Care patient app home screen demonstration"
+        alt: "Dala Care mobile application home screen interaction",
       },
       {
         type: "image",
         src: "/assets/Dala Care Splash Screen.png",
-        alt: "Dala Care mobile splash screen"
+        alt: "Dala Care mobile application splash screen",
       },
       {
         type: "video",
         src: "/assets/dala-care app sign in screen.mp4",
-        alt: "Dala Care app sign-in demonstration"
+        alt: "Dala Care mobile application sign-in interaction",
       },
       {
         type: "video",
         src: "/assets/dala-care app screen.mp4",
-        alt: "Dala Care mobile app interface demonstration"
+        alt: "Dala Care mobile application interface walkthrough",
       },
       {
         type: "image",
         src: "/assets/Dala Care website screenshot (2).png",
-        alt: "Dala Care website prototype"
-      }
+        alt: "Dala Care website interface",
+      },
     ],
 
     links: [
       {
-        label: "Explore Dala Care AI",
-        href: "https://dalacare-ai.vercel.app/"
+        label: "Explore Dala Care App",
+        href: "https://dalacare-ai.vercel.app/",
       },
       {
-        label: "Visit Dala Care website / waitlist",
-        href: "https://dalacare.dalainnovation.com/#waitlist"
-      }
-    ]
+        label: "Visit Dala Care Website",
+        href: "https://dalacare.dalainnovation.com/#waitlist",
+      },
+    ],
   },
 
   {
@@ -127,62 +131,88 @@ export const projects: Project[] = [
     number: "02",
     title: "Dala Trading AI",
     category: "Fintech / Trading",
-    status: "Prototype",
+    status: "Product Prototype",
+
     intro:
-      "A trading companion concept focused on helping retail traders review activity and make sense of trade-related information.",
+      "Making AI-assisted trading information easier to navigate through a more structured mobile experience.",
+
     problem:
-      "Retail traders need clearer ways to review trading activity and understand information that supports their decisions.",
+      "Trading products can present a lot of information at once. For people who are not deeply technical, navigating signals, portfolio information and performance can feel overwhelming.",
+
     description:
-      "A trading decision-support concept designed around onboarding, dashboards, trading activity, charts and related interfaces.",
+      "A mobile trading product concept designed around AI-assisted trade signals, portfolio information and performance tracking.",
+
     outcome:
-      "Helped simplify the onboarding flow from six steps to four.",
+      "The onboarding flow was simplified from six steps to four.",
+
     role: "Product Designer · Collaboration",
     period: "Approximately 3 months",
     organisation: "Dala Innovations",
 
     overview:
-      "Dala Trading AI is a financial decision-support product for African retail traders. It was not an automated trade execution bot. Around 10 trader interviews informed the product direction.",
+      "I collaborated with another designer on the Dala Trading AI mobile application. My contribution covered several parts of the product experience, including onboarding, dashboard, trading interfaces, charts and settings.",
+
+    research: [
+      "Approximately 10 trader interviews informed the product direction.",
+      "The interviews helped the team better understand the needs and expectations of potential users.",
+      "I contributed to the design work informed by these discussions rather than independently leading the research.",
+    ],
+
+    productDirection: [
+      "Make the onboarding experience more direct and easier to complete.",
+      "Organise trading information into clearer interface sections.",
+      "Present AI-assisted signals and portfolio information in a more understandable way.",
+    ],
+
+    process: [
+      "Worked collaboratively with another designer on the product interfaces.",
+      "Explored and refined the onboarding experience.",
+      "Participated in two structured rounds of design reviews.",
+      "Worked across the dashboard, trading, chart and settings experiences.",
+    ],
 
     contribution: [
-      "Collaborated with another designer.",
-      "Contributed to onboarding, dashboard, trading, chart, settings and related interfaces.",
+      "Contributed to the mobile application's onboarding experience.",
       "Helped reduce the onboarding flow from six steps to four.",
-      "Completed a high-fidelity working prototype.",
-      "Participated in two structured design review rounds."
+      "Designed interfaces across the dashboard, trading, chart and settings sections.",
+      "Worked on presenting trading signals and portfolio information more clearly.",
+      "Collaborated with another designer through structured design reviews.",
     ],
 
     notes: [
-      "The prototype was completed and backend development was the next stage. The project was paused when the team prioritised Dala Care.",
-      "The exact calculations and recommendation logic are not specified here; no technical or financial outcomes are claimed."
+      "The product reached the prototype stage.",
+      "Backend development was the next planned stage, but work was paused as the team prioritised Dala Care.",
+      "The onboarding improvement refers to the reduction in steps, not a measured increase in completion rates.",
+      "This was collaborative work, not a project completed independently.",
     ],
 
     media: [
       {
         type: "video",
         src: "/assets/Dala trading splash screen.mp4",
-        alt: "Dala Trading AI splash screen demonstration"
+        alt: "Dala Trading AI splash screen",
       },
       {
         type: "video",
         src: "/assets/Dala Trading sign in screen.mp4",
-        alt: "Dala Trading AI sign-in demonstration"
+        alt: "Dala Trading AI sign-in interface",
       },
       {
         type: "video",
         src: "/assets/Dala Trading app screen.mp4",
-        alt: "Dala Trading AI interface demonstration"
+        alt: "Dala Trading AI mobile application interface",
       },
       {
         type: "video",
         src: "/assets/Dala Trading app screen (2).mp4",
-        alt: "Dala Trading AI additional interface demonstration"
+        alt: "Dala Trading AI additional mobile interface",
       },
       {
         type: "image",
         src: "/assets/Dala Trading Image.png",
-        alt: "Dala Trading AI app visual"
-      }
-    ]
+        alt: "Dala Trading AI interface presentation",
+      },
+    ],
   },
 
   {
@@ -191,46 +221,66 @@ export const projects: Project[] = [
     title: "Khayest Cosmetics",
     category: "E-commerce / Beauty",
     status: "Live Website",
+
     intro:
-      "A desktop storefront homepage for a beauty brand, designed within an existing visual direction.",
+      "Exploring a more considered homepage experience for a cosmetics brand.",
+
     problem:
-      "The brand needed a clear and visually consistent storefront homepage for its online presence.",
+      "The project called for a homepage design that communicated the brand's visual direction while presenting its products in a clear and engaging way.",
+
     description:
-      "Designed the desktop homepage for a beauty e-commerce brand while working within an established visual direction.",
+      "A client-facing homepage design project completed as part of work with Hoop Interactive.",
+
     outcome:
-      "One of the homepage designs was selected for implementation.",
+      "One of the homepage designs I worked on was selected for implementation.",
+
     role: "Product Designer · Project-based",
     period: "Hoop Interactive",
     organisation: "Agency Client Project",
 
     overview:
-      "Khayest Cosmetics is an online beauty store based in Peshawar, Pakistan. It was a client of Hoop Interactive.",
+      "I worked on the desktop homepage design for Khayest Cosmetics within an existing visual direction. My focus was on the layout, presentation and visual hierarchy of the homepage.",
+
+    productDirection: [
+      "Work within the established brand direction.",
+      "Create a clear homepage structure.",
+      "Give product imagery and content an intentional visual hierarchy.",
+    ],
+
+    process: [
+      "Explored homepage layout options.",
+      "Worked through approximately three design iterations.",
+      "Refined the design based on project feedback.",
+      "One of the homepage designs was selected for implementation.",
+    ],
 
     contribution: [
-      "Individually designed the desktop homepage/landing page.",
-      "Worked within an existing visual direction.",
-      "Completed approximately three design iterations.",
-      "One design was implemented."
+      "Individually designed the desktop homepage.",
+      "Worked within the existing brand direction.",
+      "Explored and refined approximately three homepage iterations.",
+      "Delivered a design that was selected for implementation.",
     ],
 
     notes: [
-      "My contribution was the desktop homepage/landing page only. I am not claiming ownership of the full e-commerce platform, product pages, checkout, or complete mobile experience."
+      "My scope was the desktop homepage design.",
+      "I did not independently design the entire e-commerce platform.",
+      "Product pages, checkout and the complete mobile experience were outside my documented contribution.",
     ],
 
     media: [
       {
         type: "image",
         src: "/assets/Khayest.png",
-        alt: "Khayest Cosmetics homepage design"
-      }
+        alt: "Khayest Cosmetics homepage design",
+      },
     ],
 
     links: [
       {
-        label: "Visit live website",
-        href: "https://khayest.pk/"
-      }
-    ]
+        label: "Visit Live Website",
+        href: "https://khayest.pk/",
+      },
+    ],
   },
 
   {
@@ -239,53 +289,73 @@ export const projects: Project[] = [
     title: "Klyx Transport System",
     category: "Mobility / Concept",
     status: "Self-initiated Concept",
+
     intro:
-      "A transport product concept exploring passenger and driver experiences, including a conversational ride-booking flow.",
+      "Exploring how passengers and drivers could interact through a connected ride-booking experience.",
+
     problem:
-      "Booking a ride involves different passenger and driver interactions. This concept explored how a conversational flow could simplify the passenger booking journey.",
+      "Ride-booking involves different user needs on both sides of a journey. The concept explored how passenger and driver experiences could be organised within one connected product.",
+
     description:
-      "A self-initiated transport product concept covering passenger and driver experiences, chatbot interactions and ride booking.",
+      "A self-initiated transport product concept exploring passenger and driver experiences, including a conversational approach to ride booking.",
+
     role: "Product Designer",
     period: "Approximately 2 weeks",
     organisation: "Self-initiated Project",
 
     overview:
-      "Klyx is a self-initiated transport product concept. It was not launched or developed as a live product.",
+      "Klyx was an independent design exploration. I worked on approximately 30 screens across passenger and driver experiences, exploring the structure and interactions needed to support a ride-booking product.",
+
+    productDirection: [
+      "Explore separate experiences for passengers and drivers.",
+      "Consider a chatbot-assisted approach to ride booking.",
+      "Establish reusable interface components and a consistent visual language.",
+    ],
+
+    process: [
+      "Explored the passenger and driver journeys.",
+      "Created wireframes to establish the product structure.",
+      "Developed interface components and a design system.",
+      "Explored the chatbot-assisted booking interaction.",
+    ],
 
     contribution: [
       "Designed approximately 30 screens across passenger and driver experiences.",
-      "Explored a chatbot journey from initial interaction through ride selection and booking.",
-      "Created wireframes, reusable components and a design system.",
-      "Used Figma, with Figma Make supporting initial idea exploration."
+      "Explored a conversational ride-booking interaction.",
+      "Created wireframes and reusable interface components.",
+      "Developed the visual direction and design system for the concept.",
     ],
 
     notes: [
-      "There was no formal research, external validation or complete clickable prototype. This is presented as a concept, not a launched product."
+      "Klyx is a self-initiated concept, not a launched product.",
+      "The project did not involve formal user research or external validation.",
+      "Figma Make was used to assist with initial UI ideas.",
+      "The concept should be understood as a design exploration rather than a validated transport solution.",
     ],
 
     media: [
       {
         type: "video",
         src: "/assets/Klyx Sign In screen.mp4",
-        alt: "Klyx sign-in screen demonstration"
+        alt: "Klyx sign-in interface",
       },
       {
         type: "video",
         src: "/assets/klyx screen.mp4",
-        alt: "Klyx interface demonstration"
+        alt: "Klyx transport application interface",
       },
       {
         type: "video",
         src: "/assets/klyx screen (2).mp4",
-        alt: "Klyx additional interface demonstration"
+        alt: "Klyx additional application interface",
       },
       {
         type: "video",
         src: "/assets/klyx splash screen.mp4",
-        alt: "Klyx splash screen demonstration"
-      }
-    ]
-  }
+        alt: "Klyx transport application splash screen",
+      },
+    ],
+  },
 ];
 
 export const gallery = [
@@ -295,8 +365,8 @@ export const gallery = [
     images: [
       "/assets/ridexpert-1.png",
       "/assets/ridexpert-2.png",
-      "/assets/ridexpert-3.png"
-    ]
+      "/assets/ridexpert-3.png",
+    ],
   },
   {
     title: "GameGreen",
@@ -304,22 +374,22 @@ export const gallery = [
     images: [
       "/assets/gamegreen-1.png",
       "/assets/gamegreen-2.png",
-      "/assets/gamegreen-3.png"
-    ]
+      "/assets/gamegreen-3.png",
+    ],
   },
   {
     title: "Gym",
     type: "Design exploration",
-    images: ["/assets/gym.png"]
+    images: ["/assets/gym.png"],
   },
   {
     title: "Payment",
     type: "Design exploration",
-    images: ["/assets/payment.png"]
+    images: ["/assets/payment.png"],
   },
   {
     title: "Beauty",
     type: "Design exploration",
-    images: ["/assets/beauty.png"]
-  }
+    images: ["/assets/beauty.png"],
+  },
 ];

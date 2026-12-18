@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CustomCursor from "@/components/CustomCursor";
 import PageTransition from "@/components/PageTransition";
+import LoadingScreen from "@/components/LoadingScreen";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://umar-alli.vercel.app"),
@@ -57,6 +58,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body id="top">
+        <LoadingScreen />
+
         <CustomCursor />
 
         <Header />

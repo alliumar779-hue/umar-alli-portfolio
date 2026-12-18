@@ -95,18 +95,21 @@ const testimonials = [
       "Umar contributed to our product interfaces and website at Dala Innovation. He brought consistent attention to detail, clear communication, and worked well within the team. He delivered on time and improved our user experience across key touchpoints.",
     name: "Bawo Williams",
     organisation: "Dala Innovation",
+    initials: "BW",
   },
   {
     quote:
       "Umar handled our rebranding and built responsive platforms for Iteach Digital Academy. He was reliable, met deadlines, and required minimal oversight. The work was clean and functional.",
     name: "Kabod Victor",
     organisation: "Iteach Digital Academy",
+    initials: "KV",
   },
   {
     quote:
       "I worked with Umar on a logo redesign and brochure for WGL. He communicated clearly throughout, paid attention to the details, and delivered a clean, professional result without delays.",
     name: "Wisdom Ogundipe",
     organisation: "WGL",
+    initials: "WO",
   },
 ];
 
@@ -218,9 +221,7 @@ export default function Home() {
                 <button
                   type="button"
                   className="capability-trigger"
-                  onClick={() =>
-                    setOpenCapability(isOpen ? null : index)
-                  }
+                  onClick={() => setOpenCapability(isOpen ? null : index)}
                   aria-expanded={isOpen}
                 >
                   <span className="capability-number">
@@ -387,11 +388,21 @@ export default function Home() {
         <div className="testimonials-grid">
           {testimonials.map((testimonial) => (
             <article className="testimonial-card" key={testimonial.name}>
-              <span className="testimonial-mark">“</span>
+              <span className="testimonial-mark" aria-hidden="true">
+                “
+              </span>
+
               <blockquote>{testimonial.quote}</blockquote>
+
               <div className="testimonial-author">
-                <strong>{testimonial.name}</strong>
-                <span>{testimonial.organisation}</span>
+                <div className="testimonial-avatar">
+                  <span>{testimonial.initials}</span>
+                </div>
+
+                <div className="testimonial-author-info">
+                  <strong>{testimonial.name}</strong>
+                  <span>{testimonial.organisation}</span>
+                </div>
               </div>
             </article>
           ))}
