@@ -2,7 +2,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  ArrowDownRight,
   ArrowUpRight,
   MoveUpRight,
 } from "lucide-react";
@@ -75,81 +74,45 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen bg-[#f5f5f2] text-[#101827]">
       {/* INTRO */}
-      <section className="mx-auto max-w-[1440px] px-5 pb-20 pt-24 sm:px-10 sm:pt-32 lg:px-16 lg:pb-28">
-        <div className="mb-10 flex items-center justify-between border-b border-[#101827]/20 pb-4 text-xs uppercase tracking-[0.2em]">
-          <span>About me</span>
-          <span>Based in Lagos, Nigeria</span>
-        </div>
-
-        <div className="grid gap-12 lg:grid-cols-[1.5fr_0.7fr] lg:items-end">
+      <section className="mx-auto max-w-[1440px] px-5 pb-20 pt-28 sm:px-10 sm:pb-28 sm:pt-36 lg:px-16 lg:pb-32">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
+          {/* LEFT: INTRODUCTION */}
           <div>
-            <p className="mb-6 text-sm font-medium uppercase tracking-[0.18em] text-[#426bff]">
-              A little context
-            </p>
-            <h1 className="max-w-5xl text-[clamp(3.5rem,9vw,8.5rem)] font-semibold leading-[0.88] tracking-[-0.075em]">
-              I MAKE
-              <br />
-              COMPLEXITY
-              <br />
-              <span className="text-[#426bff]">FEEL SIMPLE.</span>
-            </h1>
-          </div>
-
-          <div className="max-w-md lg:pb-2">
-            <p className="text-xl leading-relaxed text-[#101827]/75 sm:text-2xl">
-              I&apos;m Umar, a Product Designer interested in how thoughtful
-              design can make digital products clearer, more useful and easier
-              to navigate.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/#work"
-                className="inline-flex items-center gap-3 rounded-full bg-[#101827] px-6 py-4 text-sm text-white transition hover:bg-[#426bff]"
-              >
-                Explore my work
-                <ArrowUpRight size={17} />
-              </Link>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-3 rounded-full border border-[#101827]/25 px-6 py-4 text-sm transition hover:border-[#426bff] hover:text-[#426bff]"
-              >
-                Get in touch
-                <ArrowUpRight size={17} />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* VISUAL INTRO */}
-      <section className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
-        <div className="grid gap-4 md:grid-cols-[1.15fr_0.85fr]">
-          <div className="relative min-h-[340px] overflow-hidden bg-[#dce4f5] sm:min-h-[480px]">
-            <img
-              src="/assets/Dala Care website screenshot (2).png"
-              alt="Dala Care website design"
-              className="absolute inset-0 h-full w-full object-cover object-top"
-            />
-            <div className="absolute bottom-5 left-5 bg-[#f5f5f2] px-4 py-3 text-xs uppercase tracking-[0.15em]">
-              Digital health
-            </div>
-          </div>
-
-          <div className="flex min-h-[340px] flex-col justify-between bg-[#101c35] p-7 text-white sm:min-h-[480px] sm:p-10">
-            <div className="flex items-center justify-between text-xs uppercase tracking-[0.18em] text-white/60">
-              <span>My perspective</span>
-              <ArrowDownRight size={20} />
-            </div>
-            <div>
-              <p className="mb-5 text-sm uppercase tracking-[0.15em] text-[#8da7ff]">
-                Design is more than appearance.
+            <div className="mb-8 flex items-center gap-3">
+              <span className="h-px w-10 bg-[#426bff]" />
+              <p className="text-xs font-medium uppercase tracking-[0.2em]">
+                About Umar
               </p>
-              <h2 className="max-w-lg text-4xl font-medium leading-[1.05] tracking-[-0.05em] sm:text-5xl">
-                It&apos;s about helping people understand what to do next.
-              </h2>
-              <p className="mt-6 max-w-md leading-relaxed text-white/65">
-                I&apos;m especially interested in products where clarity
-                matters: healthcare, fintech and everyday digital services.
+            </div>
+
+            <h1 className="text-[clamp(4rem,10vw,9rem)] font-semibold leading-[0.85] tracking-[-0.085em]">
+              ALLI
+              <br />
+              UMAR
+            </h1>
+
+            <p className="mt-8 max-w-2xl text-lg font-medium leading-relaxed text-[#101827]/75 sm:text-xl lg:text-2xl">
+              Product Designer based in Lagos, Nigeria. I design digital
+              products with a clear focus on what matters: better user
+              experiences, stronger engagement, and measurable business
+              results.
+            </p>
+          </div>
+
+          {/* RIGHT: PROFILE IMAGE */}
+          <div className="w-full">
+            <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#e9ecf2]">
+              <img
+                src="/assets/profile.png"
+                alt="Portrait of Umar Alli"
+                className="h-full w-full object-cover object-center"
+              />
+            </div>
+
+            <div className="mt-4 flex items-center gap-3">
+              <span className="h-2 w-2 rounded-full bg-[#426bff]" />
+              <p className="text-xs uppercase tracking-[0.16em] text-[#101827]/60">
+                Based in Lagos, Nigeria.
               </p>
             </div>
           </div>
@@ -215,12 +178,15 @@ export default function AboutPage() {
                     className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                   />
                 </div>
+
                 <h3 className="mt-12 text-2xl font-semibold tracking-[-0.04em] sm:text-3xl">
                   {item.title}
                 </h3>
+
                 <p className="mt-4 max-w-md leading-relaxed text-[#101827]/65">
                   {item.description}
                 </p>
+
                 <div className="mt-8 flex flex-wrap gap-2">
                   {item.tags.map((tag) => (
                     <span
@@ -259,7 +225,10 @@ export default function AboutPage() {
                 key={item.number}
                 className="grid gap-4 border-b border-[#101827]/20 py-8 sm:grid-cols-[55px_1fr_auto] sm:gap-6"
               >
-                <span className="text-xs text-[#426bff]">{item.number}</span>
+                <span className="text-xs text-[#426bff]">
+                  {item.number}
+                </span>
+
                 <div>
                   <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">
                     {item.role}
@@ -271,6 +240,7 @@ export default function AboutPage() {
                     {item.description}
                   </p>
                 </div>
+
                 <span className="text-xs text-[#101827]/50 sm:pt-2">
                   {item.period}
                 </span>
@@ -282,11 +252,12 @@ export default function AboutPage() {
 
       {/* OUTSIDE DESIGN */}
       <section className="mx-auto max-w-[1440px] px-5 pb-24 sm:px-10 lg:px-16">
-        <div className="grid overflow-hidden bg-[#dce4f5] md:grid-cols-[1fr_1fr]">
+        <div className="grid overflow-hidden bg-[#dce4f5] md:grid-cols-2">
           <div className="flex flex-col justify-between p-8 sm:p-12 lg:p-16">
             <p className="text-xs uppercase tracking-[0.2em] text-[#426bff]">
               04 / Outside the screen
             </p>
+
             <div className="mt-16">
               <h2 className="max-w-lg text-4xl font-semibold leading-[1.05] tracking-[-0.055em] sm:text-5xl">
                 Curiosity doesn&apos;t stop at design.
@@ -309,6 +280,7 @@ export default function AboutPage() {
                 Cinema
               </span>
             </div>
+
             <div className="flex flex-col justify-between bg-[#426bff] p-6 text-white sm:p-8">
               <span className="text-xs uppercase tracking-[0.15em] text-white/65">
                 Interest 02
@@ -317,6 +289,7 @@ export default function AboutPage() {
                 Football
               </span>
             </div>
+
             <div className="flex flex-col justify-between bg-white p-6 text-[#101827] sm:p-8">
               <span className="text-xs uppercase tracking-[0.15em] text-[#101827]/45">
                 Interest 03
@@ -325,6 +298,7 @@ export default function AboutPage() {
                 Philosophy
               </span>
             </div>
+
             <div className="flex flex-col justify-between bg-[#c3d0ed] p-6 text-[#101827] sm:p-8">
               <span className="text-xs uppercase tracking-[0.15em] text-[#101827]/45">
                 Interest 04
@@ -352,6 +326,7 @@ export default function AboutPage() {
               <span className="text-[#8da7ff]">MEANINGFUL.</span>
             </h2>
           </div>
+
           <Link
             href="/contact"
             className="inline-flex w-fit items-center gap-4 rounded-full bg-[#426bff] px-7 py-5 text-sm transition hover:bg-white hover:text-[#101827]"

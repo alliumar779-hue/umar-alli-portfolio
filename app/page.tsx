@@ -12,8 +12,16 @@ import {
 
 import { projects } from "@/lib/projects";
 import ProjectCard from "@/components/ProjectCard";
-import Gallery from "@/components/Gallery";
 import Experience from "@/components/Experience";
+
+const featuredProjectSlugs = ["dala-care", "klyx-transport"];
+
+const featuredProjects = featuredProjectSlugs
+  .map((slug) => projects.find((project) => project.slug === slug))
+  .filter(
+    (project): project is (typeof projects)[number] =>
+      project !== undefined
+  );
 
 const capabilities = [
   {
@@ -282,17 +290,33 @@ export default function Home() {
         </div>
 
         <div className="section-intro-row work-intro">
-          <h2>Selected work<span>.</span></h2>
+          <h2>
+            Selected work<span>.</span>
+          </h2>
           <p>
-            A mix of product design work and independent explorations.
-            Each project has its own problem, context and constraints.
+            A closer look at selected product design projects, the decisions
+            behind them and the experiences I helped shape.
           </p>
         </div>
 
-        <div className="project-grid">
-          {projects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+        <div className="project-list">
+          {featuredProjects.map((project, index) => (
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              index={index}
+            />
           ))}
+        </div>
+
+        <div className="mt-8">
+          <Link
+            href="/work"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#101827] transition-colors hover:text-[#426bff]"
+          >
+            Explore all work
+            <ArrowUpRight size={16} />
+          </Link>
         </div>
       </section>
 
@@ -321,26 +345,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="gallery-section section-shell" id="explorations">
-        <div className="section-heading">
-          <span className="section-number">05 / EXPLORATIONS</span>
-          <span className="section-kicker">OTHER VISUAL WORK</span>
-        </div>
-
-        <div className="section-intro-row">
-          <h2>Beyond product screens.</h2>
-          <p>
-            Selected visual explorations and interface work across different
-            briefs and creative directions.
-          </p>
-        </div>
-
-        <Gallery />
-      </section>
-
       <section className="collaborators-section section-shell">
         <div className="section-heading">
-          <span className="section-number">06 / COLLABORATION</span>
+          <span className="section-number">05 / COLLABORATION</span>
           <span className="section-kicker">WORKED WITH</span>
         </div>
 
@@ -357,7 +364,7 @@ export default function Home() {
 
       <section className="experience-section section-shell" id="experience">
         <div className="section-heading">
-          <span className="section-number">07 / EXPERIENCE</span>
+          <span className="section-number">06 / EXPERIENCE</span>
           <span className="section-kicker">WHERE I&apos;VE BEEN</span>
         </div>
 
@@ -374,7 +381,7 @@ export default function Home() {
 
       <section className="testimonials-section section-shell" id="testimonials">
         <div className="section-heading">
-          <span className="section-number">08 / WORDS</span>
+          <span className="section-number">07 / WORDS</span>
           <span className="section-kicker">WORKING TOGETHER</span>
         </div>
 
@@ -411,7 +418,7 @@ export default function Home() {
 
       <section className="about-strip section-shell" id="about">
         <div className="section-heading">
-          <span className="section-number">09 / A LITTLE ABOUT ME</span>
+          <span className="section-number">08 / A LITTLE ABOUT ME</span>
           <span className="section-kicker">THE PERSON BEHIND THE WORK</span>
         </div>
 

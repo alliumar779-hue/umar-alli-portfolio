@@ -355,41 +355,117 @@ export const projects: Project[] = [
         alt: "Klyx transport application splash screen",
       },
     ],
+
+    links: [
+      {
+        label: "View Klyx Figma File",
+        href: "https://www.figma.com/design/BZeRCXOTtR5C5zlpGJcJhS/KLYX-APP?node-id=0-1&t=ejIMYYYBtf6xcc0i-1",
+      },
+    ],
   },
 ];
 
-export const gallery = [
+export const gallery: {
+  title: string;
+  label: string;
+  year: string;
+  media: Media[];
+}[] = [
   {
-    title: "Ridexpert",
-    type: "Collection",
-    images: [
-      "/assets/ridexpert-1.png",
-      "/assets/ridexpert-2.png",
-      "/assets/ridexpert-3.png",
+    title: "GameGreen",
+    label: "gamegreen",
+    year: "2024",
+    media: [
+      {
+        type: "image",
+        src: "/assets/gamegreen-1.png",
+        alt: "GameGreen design exploration",
+      },
+      {
+        type: "image",
+        src: "/assets/gamegreen-2.png",
+        alt: "GameGreen additional design screen",
+      },
+      {
+        type: "image",
+        src: "/assets/gamegreen-3.png",
+        alt: "GameGreen additional design screen",
+      },
     ],
   },
   {
-    title: "GameGreen",
-    type: "Collection",
-    images: [
-      "/assets/gamegreen-1.png",
-      "/assets/gamegreen-2.png",
-      "/assets/gamegreen-3.png",
+    title: "Ridexpert",
+    label: "ridexpert",
+    year: "2024",
+    media: [
+      {
+        type: "image",
+        src: "/assets/ridexpert-1.png",
+        alt: "Ridexpert design exploration",
+      },
+      {
+        type: "image",
+        src: "/assets/ridexpert-2.png",
+        alt: "Ridexpert additional design screen",
+      },
+      {
+        type: "image",
+        src: "/assets/ridexpert-3.png",
+        alt: "Ridexpert additional design screen",
+      },
+    ],
+  },
+  {
+    title: "Beauty",
+    label: "branding concept",
+    year: "2025",
+    media: [
+      {
+        type: "image",
+        src: "/assets/beauty.png",
+        alt: "Beauty branding concept",
+      },
     ],
   },
   {
     title: "Gym",
-    type: "Design exploration",
-    images: ["/assets/gym.png"],
+    label: "branding concept",
+    year: "2025",
+    media: [
+      {
+        type: "image",
+        src: "/assets/gym.png",
+        alt: "Gym branding concept",
+      },
+    ],
   },
   {
-    title: "Payment",
-    type: "Design exploration",
-    images: ["/assets/payment.png"],
+    title: "Znextora",
+    label: "mobile design",
+    year: "2026",
+    media: [
+      {
+        type: "video",
+        src: "/assets/znext1.mp4",
+        alt: "Znextora mobile design walkthrough",
+      },
+      {
+        type: "video",
+        src: "/assets/znext2.mp4",
+        alt: "Znextora additional mobile design walkthrough",
+      },
+    ],
   },
   {
-    title: "Beauty",
-    type: "Design exploration",
-    images: ["/assets/beauty.png"],
+    title: "Still",
+    label: "mobile design",
+    year: "2026",
+    media: [
+      {
+        type: "image",
+        src: "/assets/still.png",
+        alt: "Still mobile design",
+      },
+    ],
   },
 ];
