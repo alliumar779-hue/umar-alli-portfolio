@@ -463,7 +463,7 @@ export default function Home() {
             </Link>
 
             <a
-              href="/assets/Umar_Alli_CV.pdf"
+              href="/assets/Umar_Alli_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="cv-link"
